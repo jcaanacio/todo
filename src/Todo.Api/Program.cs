@@ -1,4 +1,7 @@
 using System.Text.Json.Serialization;
+using Microsoft.EntityFrameworkCore;
+using Todo.Api.Data;
+using Todo.Api.Repositories;
 using Todo.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,7 +16,18 @@ builder.Services
 
 builder.Services.AddOpenApi();
 
-builder.Services.AddSingleton<ITodoService, TodoService>();
+var connectionString =
+    builder.Configuration.GetConnectionString("TodoDb")
+    ?? throw new InvalidOperationException(
+        "Connection string 'TodoDb' was not found.");
+
+builder.Services.AddDbContext<TodoDbContext>(options =>
+{
+    options.UseSqlServer(connectionString);
+});
+
+builder.Services.AddScoped<ITodoRepository, TodoRepository>();
+builder.Services.AddScoped<ITodoService, TodoService>();
 
 var app = builder.Build();
 
