@@ -21,4 +21,29 @@ public sealed class TodoRepository(
             .AsNoTracking()
             .FirstOrDefaultAsync(todo => todo.Id == id);
     }
+
+    public async Task<TodoItem> CreateAsync(TodoItem todo)
+    {
+        dbContext.Todos.Add(todo);
+
+        await dbContext.SaveChangesAsync();
+
+        return todo;
+    }
+
+    public async Task<TodoItem> UpdateAsync(TodoItem todo)
+    {
+        dbContext.Todos.Update(todo);
+
+        await dbContext.SaveChangesAsync();
+
+        return todo;
+    }
+
+    public async Task DeleteAsync(TodoItem todo)
+    {
+        dbContext.Todos.Remove(todo);
+
+        await dbContext.SaveChangesAsync();
+    }
 }
