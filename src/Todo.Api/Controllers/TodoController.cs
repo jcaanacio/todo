@@ -2,9 +2,10 @@ using Microsoft.AspNetCore.Mvc;
 
 using Todo.Api.Services;
 using Todo.Api.Contracts;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Todo.Api.Controllers;
-
+[Authorize]
 [ApiController]
 [Route("api/todos")]
 public class TodoController(ITodoService todoService) : ControllerBase

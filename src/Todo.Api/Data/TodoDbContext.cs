@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Todo.Api.Models;
 
 namespace Todo.Api.Data;
 
@@ -7,6 +8,8 @@ public sealed class TodoDbContext(
     : DbContext(options)
 {
     public DbSet<TodoItem> Todos => Set<TodoItem>();
+
+    public DbSet<User> Users => Set<User>();
 
     protected override void OnModelCreating(
         ModelBuilder modelBuilder)
